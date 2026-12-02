@@ -8,7 +8,7 @@
 
 <br/>
 
-[![Chapters](https://img.shields.io/badge/chapters-4-blue?style=for-the-badge)](#-learning-path)
+[![Chapters](https://img.shields.io/badge/chapters-5-blue?style=for-the-badge)](#-learning-path)
 [![Skills](https://img.shields.io/badge/agent_skills-4-8A2BE2?style=for-the-badge)](#-agent-skills)
 [![Frameworks](https://img.shields.io/badge/test_frameworks-2-2EAD33?style=for-the-badge)](#-test-automation-frameworks)
 [![Status](https://img.shields.io/badge/status-in_progress-orange?style=for-the-badge)](#-roadmap)
@@ -41,11 +41,12 @@
 7. [Anti-hallucination rules](#-anti-hallucination-rules)
 8. [Test automation frameworks](#-test-automation-frameworks)
 9. [Chapter 03 — Prompt engineering for QA](#-chapter-03--prompt-engineering-for-qa)
-10. [Agent skills](#-agent-skills)
-11. [Key lessons](#-key-lessons)
-12. [Security practices](#-security-practices)
-13. [Roadmap](#-roadmap)
-14. [Author and license](#-author-and-license)
+10. [Chapter 3.5 — Job fit toolkit](#-chapter-35--job-fit-toolkit)
+11. [Agent skills](#-agent-skills)
+12. [Key lessons](#-key-lessons)
+13. [Security practices](#-security-practices)
+14. [Roadmap](#-roadmap)
+15. [Author and license](#-author-and-license)
 
 </details>
 
@@ -93,14 +94,17 @@ flowchart LR
     C2["✍️ Chapter 02<br/><b>Prompt Engineering</b><br/>RICE-POT → test code"]
     C3["⭐ Chapter 03<br/><b>Prompt Engineering for QA</b><br/>STAR · CLEAR → QA documents"]
     OUT["🧪 Verified<br/>test automation"]
+    C35["🎯 Chapter 3.5<br/><b>Job Fit</b><br/>RICE-POT → job search"]
 
     C0 --> C1 --> C2 --> C3 --> OUT
+    C3 --> C35
 
     style C0 fill:#e8f5e9,stroke:#2e7d32
     style C1 fill:#eceff1,stroke:#607d8b,stroke-dasharray: 5 5
     style C2 fill:#e3f2fd,stroke:#1565c0
     style C3 fill:#fffde7,stroke:#f9a825
     style OUT fill:#fff3e0,stroke:#ef6c00
+    style C35 fill:#f3e5f5,stroke:#8e24aa
 ```
 
 | Chapter | Topic | What you will find | Status |
@@ -109,6 +113,7 @@ flowchart LR
 | 01 | LLM basics | — | ⚪ Planned |
 | 02 | [Prompt engineering](Chapter_02_Prompt_Engineering/) | RICE-POT templates, anti-hallucination rules, two AI-generated test frameworks | 🟢 In progress |
 | 03 | [Prompt engineering for QA](Chapter_03_Prompt_Engineering_QA/) | STAR and CLEAR prompts, a test plan and 10 test cases for the Wingify login, plus a reusable prompt kit (4 context files, 6 templates) | 🟢 In progress |
+| 3.5 | [Job fit toolkit](Chapter_3.5_JobFit/) | RICE-POT prompts for a tailored resume, cover letter and follow-up emails, plus a Job Tracker app spec | 🟢 In progress |
 
 ---
 
@@ -163,6 +168,13 @@ AITesterBlueprint5X/
 │   └── 📂 output/                           Generated documents (Word + PDF)
 │       ├── Wingify_Login_Test_Plan.docx / .pdf
 │       └── Wingify_Login_Test_Cases.docx / .pdf
+│
+├── 📂 Chapter_3.5_JobFit/
+│   ├── Prompt_Resume_JD.md                  Prompt: resume review and tailoring
+│   ├── Cover_Letter_Prompt.md               Prompt: one-page cover letter
+│   ├── FollowUp_Feedback.md                 Prompt: follow-up emails and monitor
+│   └── 📂 Job Tracker/
+│       └── JobTracker.md                    Prompt: local-first Kanban job tracker
 │
 └── 📂 learnings/                            Short write-ups of problems solved
 ```
@@ -692,6 +704,51 @@ Every template repeats the same core guardrail: **use only the material provided
 
 ---
 
+## 🎯 Chapter 3.5 — Job fit toolkit
+
+This chapter applies the same habits to a QA job search: structured prompts, verified facts only, and human approval before anything is final.
+
+```mermaid
+flowchart LR
+    IN["📄 Resume + job description"] --> R["📝 Resume prompt<br/>review → tailor"]
+    R --> C["✉️ Cover letter prompt<br/>one page"]
+    C --> F["📬 Follow-up prompt<br/>emails + monitor"]
+    F --> T["🗂️ Job Tracker<br/>app spec"]
+
+    style IN fill:#eceff1,stroke:#607d8b
+    style R fill:#e3f2fd,stroke:#1565c0
+    style C fill:#e8f5e9,stroke:#2e7d32
+    style F fill:#fffde7,stroke:#f9a825
+    style T fill:#f3e5f5,stroke:#8e24aa
+```
+
+| Prompt | You provide | You get |
+|---|---|---|
+| [Resume and JD](Chapter_3.5_JobFit/Prompt_Resume_JD.md) | Current resume, target role, job description | Scored review, requirement-to-evidence mapping, tailored resume, PDF of up to 2 A4 pages |
+| [Cover letter](Chapter_3.5_JobFit/Cover_Letter_Prompt.md) | Tailored resume, company and role details, job description | Job description analysis, draft for approval, one-page PDF |
+| [Follow-up and feedback](Chapter_3.5_JobFit/FollowUp_Feedback.md) | Tailored resume, job description, application stage and dates | Emails for that stage, a follow-up monitor with planned dates, the next action |
+| [Job Tracker](Chapter_3.5_JobFit/Job%20Tracker/JobTracker.md) | The prompt itself | A request to build a React + Vite Kanban board that stores data in the browser (IndexedDB) |
+
+<details>
+<summary><b>▶️ How to use the toolkit</b></summary>
+
+1. Open a prompt file and copy it into a new chat with your AI assistant. For the cover letter and follow-up prompts, copy everything below the first divider line.
+2. Fill in the `[brackets]` in the **Context** section and attach your resume.
+3. Answer the assistant's questions. The resume and cover letter prompts stop and wait for your answers and approval.
+4. Verify every flagged item before you send anything.
+
+The cover letter and follow-up prompts also offer a **Quick mode** that skips the analysis.
+
+</details>
+
+> [!IMPORTANT]
+> The three application prompts forbid invented experience, numbers or achievements. The example lines inside them are **style samples**: replace them with your own facts.
+
+> [!NOTE]
+> The Job Tracker is currently a **prompt only**. The application has not been added to this repository.
+
+---
+
 ## 🧰 Agent skills
 
 | Skill | Purpose | Status |
@@ -799,6 +856,11 @@ When credentials or behaviour are unknown, tests **skip** with *"Insufficient in
 - [ ] Answer the open questions and finalise both documents
 - [ ] Write the CRISP prompt
 - [ ] Compare the outputs of STAR, CLEAR, and CRISP for the same login page
+
+**Chapter 3.5 — Job fit toolkit**
+- [x] Resume tailoring, cover letter, and follow-up prompts
+- [x] Job Tracker app prompt
+- [ ] Build the Job Tracker application from the prompt
 
 ---
 
