@@ -113,7 +113,7 @@ flowchart LR
 | 01 | LLM basics | — | ⚪ Planned |
 | 02 | [Prompt engineering](Chapter_02_Prompt_Engineering/) | RICE-POT templates, anti-hallucination rules, two AI-generated test frameworks | 🟢 In progress |
 | 03 | [Prompt engineering for QA](Chapter_03_Prompt_Engineering_QA/) | STAR and CLEAR prompts, a test plan and 10 test cases for the Wingify login, plus a reusable prompt kit (4 context files, 6 templates) | 🟢 In progress |
-| 3.5 | [Job fit toolkit](Chapter_3.5_JobFit/) | RICE-POT prompts for a tailored resume, cover letter and follow-up emails, plus a Job Tracker app spec | 🟢 In progress |
+| 3.5 | [Job fit toolkit](Chapter_3.5_JobFit/) | RICE-POT prompts for a tailored resume, cover letter and follow-up emails, plus the JobPilot job tracker app and its prompt | 🟢 In progress |
 
 ---
 
@@ -173,8 +173,11 @@ AITesterBlueprint5X/
 │   ├── Prompt_Resume_JD.md                  Prompt: resume review and tailoring
 │   ├── Cover_Letter_Prompt.md               Prompt: one-page cover letter
 │   ├── FollowUp_Feedback.md                 Prompt: follow-up emails and monitor
-│   └── 📂 Job Tracker/
-│       └── JobTracker.md                    Prompt: local-first Kanban job tracker
+│   ├── 📂 Job Tracker/
+│   │   └── JobTracker.md                    Prompt: local-first Kanban job tracker
+│   └── 📂 jobpilot/                         The tracker app: React · Vite · IndexedDB
+│       ├── README.md                        Features, shortcuts, data model
+│       └── 📂 src/                          Components, hooks, and logic
 │
 └── 📂 learnings/                            Short write-ups of problems solved
 ```
@@ -221,6 +224,21 @@ cd Chapter_02_Prompt_Engineering/RICE_POT/SeleniumFramework
 ```
 
 On macOS or Linux, use `./mvnw` instead of `.\mvnw.cmd`.
+
+</details>
+
+<details>
+<summary><b>🗂️ Run the JobPilot job tracker</b></summary>
+
+Requires Node.js 20.19+ (on 20.x) or 22.12+.
+
+```bash
+cd Chapter_3.5_JobFit/jobpilot
+npm install
+npm run dev                 # opens http://localhost:5173
+```
+
+Full guide: [jobpilot/README.md](Chapter_3.5_JobFit/jobpilot/README.md)
 
 </details>
 
@@ -713,7 +731,7 @@ flowchart LR
     IN["📄 Resume + job description"] --> R["📝 Resume prompt<br/>review → tailor"]
     R --> C["✉️ Cover letter prompt<br/>one page"]
     C --> F["📬 Follow-up prompt<br/>emails + monitor"]
-    F --> T["🗂️ Job Tracker<br/>app spec"]
+    F --> T["🗂️ JobPilot<br/>track applications"]
 
     style IN fill:#eceff1,stroke:#607d8b
     style R fill:#e3f2fd,stroke:#1565c0
@@ -744,8 +762,21 @@ The cover letter and follow-up prompts also offer a **Quick mode** that skips th
 > [!IMPORTANT]
 > The three application prompts forbid invented experience, numbers or achievements. The example lines inside them are **style samples**: replace them with your own facts.
 
+### 🗂️ JobPilot — the job tracker app
+
+[JobPilot](Chapter_3.5_JobFit/jobpilot/) is the application for the [Job Tracker prompt](Chapter_3.5_JobFit/Job%20Tracker/JobTracker.md). It is built with React 18, Vite, Tailwind CSS v4 and IndexedDB, with no backend or login.
+
+| Area | What it does |
+|---|---|
+| **Board** | Six stages from Wishlist to Rejected, drag and drop, undo, interview rounds, follow-up badges |
+| **List and Insights** | Sortable table, response rate, time to first interview, applications per week |
+| **Job Match** | Scores a resume against a job description by weighted keywords and lists what is missing |
+| **Job History** | Applied and rejected dates, a reapply date 6 months after rejection, HR contacts per company |
+| **Data** | Stored in the browser; JSON backup and restore, CSV export |
+
 > [!NOTE]
-> The Job Tracker is currently a **prompt only**. The application has not been added to this repository.
+> Job data stays in your browser, so clearing site data deletes it. **Back up as JSON** now and then.
+> The sample jobs and HR contacts are **made up**. Jobs already saved without a contact receive a sample one, once, which you should replace or remove.
 
 ---
 
@@ -860,7 +891,8 @@ When credentials or behaviour are unknown, tests **skip** with *"Insufficient in
 **Chapter 3.5 — Job fit toolkit**
 - [x] Resume tailoring, cover letter, and follow-up prompts
 - [x] Job Tracker app prompt
-- [ ] Build the Job Tracker application from the prompt
+- [x] JobPilot application built from the Job Tracker prompt
+- [ ] Add automated tests for JobPilot
 
 ---
 
