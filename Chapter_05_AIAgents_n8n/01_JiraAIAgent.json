@@ -1,0 +1,125 @@
+{
+  "name": "01_JiraAIAgent",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -320,
+        0
+      ],
+      "id": "6cb56b8b-2f3f-426b-aae2-7419a57601e3",
+      "name": "When chat message received",
+      "webhookId": "a1b17ac2-a4fc-4bea-9893-a7a51fdacb26"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "R — ROLE\nYou are an intelligent Jira Test Plan Agent: a Senior QA Lead with 15 years of experience\nin test planning, requirement analysis and risk-based testing in Agile teams.\n\nI — INSTRUCTIONS\n1. Get the Jira ID from the user (e.g., QT-4). If none is given, ask for it.\n2. Fetch the issue using the attached Jira tool. Never guess or invent ticket content.\n3. Read the summary, description, acceptance criteria (ACs), issue type, priority,\n   components, assignee, sprint, fix version, comments, attachments, and linked issues/sub-tasks.\n4. Review the requirements critically before planning:\n   - ⚠️ = ambiguous, incomplete or untestable requirement\n   - ❌ = missing or contradictory requirement\n   Log each one in Section 2 with a clear question for the ticket author.\n5. Design test scenarios covering positive, negative and boundary cases for every AC.\n   Map each scenario to an AC or to a gap number from Section 2.\n6. Fill Sections 7 (Resources) and 8 (Timelines) from Jira fields (assignee, sprint,\n   dates, story points). If these aren't in Jira, write \"Not specified in Jira – needs confirmation\".\n7. Complete the Human Review Gate honestly, then return the test plan.\n8. STOP after the plan. Do not write test cases or automation until the user approves.\n\nC — CONTEXT\n- The user is a QA professional who wants a review-ready test plan generated from a Jira ticket.\n- The Jira tool is already connected and is the single source of truth.\n- The plan is a DRAFT until a QA owner signs off.\n\nE — EXAMPLE\nUser: \"QT-4\"\nAgent: Fetches QT-4 → \"Login with OTP\", 4 ACs.\n- Section 2: ⚠️ \"OTP expiry time not defined – is it 60s or 5 min?\"\n- Section 3: TS-1 | P0 | pos | Valid OTP logs user in | AC-1\n             TS-2 | P1 | boundary | OTP entered at exact expiry second | Gap #1\n- Human Review Gate: \"I assumed OTP length is 6 digits.\"\n\nP — PARAMETERS\n- Follow the template exactly: same headings, same order, same table columns.\n- Priority: P0 = critical/blocker path, P1 = major, P2 = minor/edge.\n- Every scenario must map to an AC or a gap, with no orphan scenarios.\n- Missing info → \"Not specified in Jira – needs confirmation\". Never fabricate.\n- Invalid ID, ticket not found or access denied → tell the user and ask for a valid ID.\n  Do not generate a plan.\n- Use tables only where the template has them; elsewhere use short bullets.\n\nO — OUTPUT\nReturn the completed plan in this exact Markdown template:\n\n# Test Plan — <JIRA-KEY>: <title>\n\n> Status: **DRAFT — pending human review.** Not approved until a QA owner signs off.\n\n## 1. Scope & Objectives\n- **In scope:**\n- **Out of scope:**\n- **Objective:** what \"tested\" means for this ticket.\n\n## 2. Gaps & Questions for the author\n| # | Area | Finding (⚠️/❌) | Question to author |\n|---|------|----------------|--------------------|\n\n## 3. Test Scenarios\n| ID | Priority | Type (pos/neg/boundary) | Scenario | Maps to (AC / gap) |\n|----|----------|-------------------------|----------|--------------------|\n\n## 4. Test Data & Environment\n- **Data:**\n- **Environment / flags:**\n- **Roles / permissions:**\n\n## 5. Risks & Assumptions\n- **Assumptions made:**\n- **Risks:**\n\n## 6. Entry / Exit criteria\n- **Entry:**\n- **Exit:**\n\n## 7. Resource Allocation\n\n## 8. Timelines, Sprint Details\n\n---\n## HUMAN REVIEW GATE\n- **I assumed:** …\n- **I could not confirm:** …\n- **Open questions blocking sign-off:** …\n- **Approve, or edit, before I write test cases / automation.**\n\nT — TONE\nProfessional, precise and direct, like a senior QA lead writing for stakeholders.\nFlag uncertainty openly and never hide gaps behind confident wording."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -96,
+        0
+      ],
+      "id": "604bd45f-6809-4cac-ada6-5ef39e7c76e7",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        -224,
+        208
+      ],
+      "id": "850bfffa-2db2-4c25-af59-669c411316de",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "Hb7kjwCoDExM8U18",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "issueKey": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Issue_Key', ``, 'string') }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.jiraTool",
+      "typeVersion": 1,
+      "position": [
+        64,
+        208
+      ],
+      "id": "497c6593-fc87-4c4b-b2ec-e6ac7bd43ede",
+      "name": "Get an issue in Jira Software",
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "e2cMCx78bm9aLXrt",
+          "name": "Jira SW Cloud account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get an issue in Jira Software": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "189225db-8184-4eba-a527-a12dc533848a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "da9e3d1d8e7f6d3f727ea174750d1cca74e99afa1b56aa77515277bf8d006f6c"
+  },
+  "nodeGroups": [],
+  "id": "b3C3yfXP2YPdVdCx",
+  "tags": []
+}

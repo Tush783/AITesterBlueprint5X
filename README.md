@@ -8,7 +8,7 @@
 
 <br/>
 
-[![Chapters](https://img.shields.io/badge/chapters-5-blue?style=for-the-badge)](#-learning-path)
+[![Chapters](https://img.shields.io/badge/chapters-7-blue?style=for-the-badge)](#-learning-path)
 [![Skills](https://img.shields.io/badge/agent_skills-4-8A2BE2?style=for-the-badge)](#-agent-skills)
 [![Frameworks](https://img.shields.io/badge/test_frameworks-2-2EAD33?style=for-the-badge)](#-test-automation-frameworks)
 [![Status](https://img.shields.io/badge/status-in_progress-orange?style=for-the-badge)](#-roadmap)
@@ -42,11 +42,13 @@
 8. [Test automation frameworks](#-test-automation-frameworks)
 9. [Chapter 03 — Prompt engineering for QA](#-chapter-03--prompt-engineering-for-qa)
 10. [Chapter 3.5 — Job fit toolkit](#-chapter-35--job-fit-toolkit)
-11. [Agent skills](#-agent-skills)
-12. [Key lessons](#-key-lessons)
-13. [Security practices](#-security-practices)
-14. [Roadmap](#-roadmap)
-15. [Author and license](#-author-and-license)
+11. [Chapter 04 — AI agent: Jira test plan generator](#-chapter-04--ai-agent-jira-test-plan-generator)
+12. [Chapter 05 — AI agents with n8n](#-chapter-05--ai-agents-with-n8n)
+13. [Agent skills](#-agent-skills)
+14. [Key lessons](#-key-lessons)
+15. [Security practices](#-security-practices)
+16. [Roadmap](#-roadmap)
+17. [Author and license](#-author-and-license)
 
 </details>
 
@@ -98,6 +100,9 @@ flowchart LR
 
     C0 --> C1 --> C2 --> C3 --> OUT
     C3 --> C35
+    C4["🤖 Chapter 04<br/><b>AI Agent Basics</b><br/>Vibe-coded test plan app"]
+    C5["🔗 Chapter 05<br/><b>AI Agents with n8n</b><br/>No-code Jira agent"]
+    C3 --> C4 --> C5
 
     style C0 fill:#e8f5e9,stroke:#2e7d32
     style C1 fill:#eceff1,stroke:#607d8b,stroke-dasharray: 5 5
@@ -105,6 +110,8 @@ flowchart LR
     style C3 fill:#fffde7,stroke:#f9a825
     style OUT fill:#fff3e0,stroke:#ef6c00
     style C35 fill:#f3e5f5,stroke:#8e24aa
+    style C4 fill:#e0f7fa,stroke:#00838f
+    style C5 fill:#fce4ec,stroke:#c2185b
 ```
 
 | Chapter | Topic | What you will find | Status |
@@ -114,6 +121,8 @@ flowchart LR
 | 02 | [Prompt engineering](Chapter_02_Prompt_Engineering/) | RICE-POT templates, anti-hallucination rules, two AI-generated test frameworks | 🟢 In progress |
 | 03 | [Prompt engineering for QA](Chapter_03_Prompt_Engineering_QA/) | STAR and CLEAR prompts, a test plan and 10 test cases for the Wingify login, plus a reusable prompt kit (4 context files, 6 templates) | 🟢 In progress |
 | 3.5 | [Job fit toolkit](Chapter_3.5_JobFit/) | RICE-POT prompts for a tailored resume, cover letter and follow-up emails, plus the JobPilot job tracker app and its prompt | 🟢 In progress |
+| 04 | [AI agent basics](Chapter_04_AI_Agents_Basics/) | A web app that turns a Jira ticket into a draft test plan ([live](https://itpg.vercel.app)) | 🟢 In progress |
+| 05 | [AI agents with n8n](Chapter_05_AIAgents_n8n/) | A Jira test plan agent as an importable n8n workflow | 🟢 In progress |
 
 ---
 
@@ -179,6 +188,15 @@ AITesterBlueprint5X/
 │       ├── README.md                        Features, shortcuts, data model
 │       └── 📂 src/                          Components, hooks, and logic
 │
+├── 📂 Chapter_04_AI_Agents_Basics/
+│   └── 📂 VIBE_CODING/01_Intelligent_Test_Planning_AI_Agent/
+│       ├── 📂 01_plan/                      RICE-POT template and test plan template
+│       ├── 📂 design/                       UI sketch
+│       └── 📂 02_Implementation/            Prompt and app: React · Express · Vercel
+│
+├── 📂 Chapter_05_AIAgents_n8n/
+│   └── 01_JiraAIAgent.json                  n8n workflow: chat → Jira → test plan
+│
 └── 📂 learnings/                            Short write-ups of problems solved
 ```
 
@@ -239,6 +257,21 @@ npm run dev                 # opens http://localhost:5173
 ```
 
 Full guide: [jobpilot/README.md](Chapter_3.5_JobFit/jobpilot/README.md)
+
+</details>
+
+<details>
+<summary><b>🤖 Run the Jira test plan generator</b></summary>
+
+Requires Node.js 20.19+ (on 20.x) or 22.12+, a Jira Cloud API token and a Groq API key (or a local Ollama model).
+
+```bash
+cd Chapter_04_AI_Agents_Basics/VIBE_CODING/01_Intelligent_Test_Planning_AI_Agent/02_Implementation
+npm install
+npm start                   # http://localhost:3040
+```
+
+Settings are read from a `.env` file in this or a parent folder. See the [app README](Chapter_04_AI_Agents_Basics/VIBE_CODING/01_Intelligent_Test_Planning_AI_Agent/02_Implementation/README.md).
 
 </details>
 
@@ -780,6 +813,63 @@ The cover letter and follow-up prompts also offer a **Quick mode** that skips th
 
 ---
 
+## 🤖 Chapter 04 — AI agent: Jira test plan generator
+
+Enter a Jira ticket ID and get a **draft** test plan that follows a [fixed template](Chapter_04_AI_Agents_Basics/VIBE_CODING/01_Intelligent_Test_Planning_AI_Agent/01_plan/Test_Plan_Template.md). The app was built from a [RICE-POT prompt](Chapter_04_AI_Agents_Basics/VIBE_CODING/01_Intelligent_Test_Planning_AI_Agent/02_Implementation/prompt_TP_Creator.md) and a [UI sketch](Chapter_04_AI_Agents_Basics/VIBE_CODING/01_Intelligent_Test_Planning_AI_Agent/design/image.png).
+
+**Live app:** [itpg.vercel.app](https://itpg.vercel.app). On **Settings**, load your own `.env` file or type your Jira and Groq values.
+
+```mermaid
+flowchart LR
+    U["👤 Jira ticket ID"] --> J["🎫 Read the issue<br/>(read-only)"]
+    J --> L["🤖 Groq or local Ollama"]
+    T["📄 Test plan template"] --> L
+    L --> C{"Headings match<br/>the template?"}
+    C -->|No| E["⚠️ Error, try again"]
+    C -->|Yes| D["📋 Draft plan"]
+    D --> H{"👤 Human review"}
+```
+
+| Area | Detail |
+|---|---|
+| **Stack** | React · Vite · Express |
+| **Models** | Groq `openai/gpt-oss-120b` by default; Ollama when run locally |
+| **Missing information** | The model is told to write *"Insufficient information to determine."* |
+| **Credentials** | Not in the repository. The hosted app uses the owner's Vercel variables only with the app password |
+| **Checks** | `node verify.mjs` runs against a mock Jira and mock model |
+
+> [!NOTE]
+> Only the headings, title and status line are checked by code. Review the content before using a plan. With Groq, the ticket content is sent to Groq.
+
+---
+
+## 🔗 Chapter 05 — AI agents with n8n
+
+[`01_JiraAIAgent.json`](Chapter_05_AIAgents_n8n/01_JiraAIAgent.json) builds the same idea without code: you send a Jira ID in a chat and the agent returns a draft test plan.
+
+```mermaid
+flowchart LR
+    M["💬 Chat message"] --> A["🤖 AI Agent<br/>RICE-POT system prompt"]
+    G["🧠 Groq chat model"] -.-> A
+    J["🎫 Jira: get issue"] -.-> A
+    A --> P["📋 Draft test plan<br/>+ human review gate"]
+```
+
+<details>
+<summary><b>▶️ How to import it</b></summary>
+
+1. In n8n, create a workflow and choose **Import from File**.
+2. Select `01_JiraAIAgent.json`.
+3. Add your own **Groq** and **Jira Software Cloud** credentials to the two nodes. The file contains no keys.
+4. Open the chat and send a ticket ID.
+
+</details>
+
+> [!CAUTION]
+> The chat trigger is set to **public**. Turn that off, or add authentication, before activating the workflow: anyone with the chat URL could otherwise read your Jira tickets through the agent.
+
+---
+
 ## 🧰 Agent skills
 
 | Skill | Purpose | Status |
@@ -853,6 +943,7 @@ When credentials or behaviour are unknown, tests **skip** with *"Insufficient in
 | Negative tests use `example.com` addresses only | Both frameworks |
 | Few login attempts per run, limited parallelism | Both frameworks |
 | Build output (`target/`, `node_modules/`, reports) ignored | Both frameworks |
+| Server-side keys used only with an app password | Jira test plan generator (hosted) |
 
 ---
 
@@ -893,6 +984,18 @@ When credentials or behaviour are unknown, tests **skip** with *"Insufficient in
 - [x] Job Tracker app prompt
 - [x] JobPilot application built from the Job Tracker prompt
 - [ ] Add automated tests for JobPilot
+
+
+**Chapter 04 — AI agents**
+- [x] Jira test plan generator, deployed to Vercel
+- [ ] Verify a plan generated from a real ticket
+- [ ] Test generation with a real Ollama model
+- [ ] Test strategy builder agent
+- [ ] Test case creation agent
+
+**Chapter 05 — n8n**
+- [x] Jira test plan agent workflow
+- [ ] Secure the public chat trigger
 
 ---
 
